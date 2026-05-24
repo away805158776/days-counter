@@ -73,14 +73,21 @@ html, body {
   z-index: 1;
   max-width: 720px;
   margin: 0 auto;
-  padding: 36px 32px 28px;
+  /* 上下额外加上 iOS 安全区（刘海 / 底部小黑条），避免内容被遮住。
+     非 iPhone 环境里 env(...) 为 0，等同于普通内边距。 */
+  padding: calc(36px + env(safe-area-inset-top)) 32px
+           calc(28px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
 
 @media (max-width: 540px) {
-  .app { padding: 28px 20px 24px; gap: 24px; }
+  .app {
+    padding: calc(28px + env(safe-area-inset-top)) 20px
+             calc(24px + env(safe-area-inset-bottom));
+    gap: 24px;
+  }
 }
 
 /* ---------- 顶部品牌区 ---------- */

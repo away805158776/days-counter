@@ -1,6 +1,6 @@
 {
   "name": "days-counter",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "日子 · 把一个日期，变成一段可以握住的时间。",
   "type": "module",
   "private": true,

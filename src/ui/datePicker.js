@@ -107,6 +107,7 @@ export function createDatePicker({ value = "", placeholder = "如 2026-05-24", o
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
     let cells = "";
+    // 开头补空格：让 1 号对齐到正确的星期
     for (let i = 0; i < firstWeekday; i++) {
       cells += `<span class="dp__cell dp__cell--blank"></span>`;
     }
@@ -127,6 +128,11 @@ export function createDatePicker({ value = "", placeholder = "如 2026-05-24", o
         .filter(Boolean)
         .join(" ");
       cells += `<button type="button" class="${cls}" data-day="${d}">${d}</button>`;
+    }
+    // 结尾补空格：固定凑满 6 行（42 格），这样切换月份时面板高度永远一致，不再忽大忽小
+    const trailing = 42 - (firstWeekday + daysInMonth);
+    for (let i = 0; i < trailing; i++) {
+      cells += `<span class="dp__cell dp__cell--blank"></span>`;
     }
 
     pop.innerHTML = `
