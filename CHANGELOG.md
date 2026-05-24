@@ -41,6 +41,7 @@
 ### 修复
 - 日历切换月份时面板高度忽大忽小的问题（现固定为 6 行，高度恒定）。
 - iPhone 上底部页脚遮住内容的问题（适配了 iOS 安全区）。
+- PWA 缓存策略改为「联网优先」，避免改了代码后被旧缓存卡住、看不到新版。
 
 [未发布]: https://github.com/qujunsheng/days-counter/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/qujunsheng/days-counter/releases/tag/v1.0.0
