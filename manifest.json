@@ -1,6 +1,6 @@
 {
-  "name": "日子 · Days",
-  "short_name": "日子",
+  "name": "DaysCounter",
+  "short_name": "DaysCounter",
   "description": "把一个日期，变成一段可以握住的时间。",
   "start_url": ".",
   "scope": ".",
