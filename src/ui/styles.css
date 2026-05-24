@@ -1,0 +1,550 @@
+/* ============================================================
+   日子 · Days  —  温暖友好的设计语言
+   ============================================================ */
+
+:root {
+  /* 暖色调色板：奶油、陶土、苔藓、墨绿 */
+  --cream-50:  #fdf8f1;
+  --cream-100: #f7ecd9;
+  --cream-200: #efdcbd;
+  --terracotta: #c87456;
+  --terracotta-soft: #e8a48c;
+  --moss: #5b6b4a;
+  --ink: #2b2218;
+  --ink-soft: #6b5f50;
+  --paper: #fbf6ec;
+  --paper-edge: #e8dcc4;
+
+  /* 阴影：柔和、像纸张 */
+  --shadow-card:
+    0 1px 0 rgba(43, 34, 24, 0.04),
+    0 8px 24px -12px rgba(43, 34, 24, 0.18),
+    0 24px 48px -24px rgba(43, 34, 24, 0.22);
+  --shadow-card-hover:
+    0 1px 0 rgba(43, 34, 24, 0.06),
+    0 12px 32px -12px rgba(43, 34, 24, 0.24),
+    0 32px 64px -24px rgba(43, 34, 24, 0.28);
+
+  /* 圆角 */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* 字体 */
+  --font-display: "Fraunces", Georgia, "Songti SC", serif;
+  --font-body: "Inter Tight", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", sans-serif;
+
+  --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 基础 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, var(--cream-200) 0%, transparent 55%),
+    radial-gradient(900px 500px at 0% 100%, #f0d9b8 0%, transparent 60%),
+    var(--cream-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 细微的纸张颗粒感 —— SVG 噪点 */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- 应用容器 ---------- */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (max-width: 540px) {
+  .app { padding: 28px 20px 24px; gap: 24px; }
+}
+
+/* ---------- 顶部品牌区 ---------- */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: rise 0.7s var(--transition) both;
+}
+
+.masthead__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.masthead__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  box-shadow: 0 0 0 3px var(--cream-100);
+}
+
+.masthead__name { font-variation-settings: "SOFT" 60, "WONK" 1; }
+
+.masthead__tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(24px, 5.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variation-settings: "SOFT" 80;
+  white-space: nowrap;
+}
+
+/* ---------- 功能卡片舞台 ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 单个功能卡片 */
+.feature-card {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: rise 0.7s var(--transition) 0.1s both;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.feature-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.feature-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0;
+  font-variation-settings: "SOFT" 50;
+}
+
+.feature-card__hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 输入区 ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field__input {
+  width: 100%;
+  padding: 16px 20px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--cream-50);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition),
+    box-shadow var(--transition);
+  font-feature-settings: "tnum";
+}
+
+.field__input:hover { border-color: var(--cream-200); }
+
+.field__input:focus {
+  border-color: var(--terracotta);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(200, 116, 86, 0.12);
+}
+
+/* 让原生 date picker 图标颜色融入主题 */
+.field__input::-webkit-calendar-picker-indicator {
+  filter: sepia(1) saturate(2) hue-rotate(-10deg) opacity(0.55);
+  cursor: pointer;
+}
+
+/* ---------- 快捷选择芯片 ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1.5px solid var(--paper-edge);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--terracotta-soft);
+  background: rgba(232, 164, 140, 0.1);
+}
+
+.chip:active { transform: scale(0.97); }
+
+/* ---------- 自定义日历选择器 ---------- */
+.dp {
+  position: relative;
+  width: 100%;
+}
+
+/* 输入框 + 日历按钮 的组合容器 */
+.dp__field {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  background: var(--cream-50);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  padding: 4px 4px 4px 0;
+  transition: border-color var(--transition), background var(--transition),
+    box-shadow var(--transition);
+}
+
+.dp__field:hover { border-color: var(--cream-200); }
+
+.dp__field:focus-within {
+  border-color: var(--terracotta);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(200, 116, 86, 0.12);
+}
+
+/* 可输入的日期文本框 */
+.dp__input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0 14px 20px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-feature-settings: "tnum";
+  letter-spacing: 0.01em;
+}
+
+.dp__input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+.dp__input--invalid { color: var(--terracotta); }
+
+/* 右侧日历图标按钮 */
+.dp__toggle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--r-md) - 6px);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.dp__toggle:hover,
+.dp__toggle--open { background: rgba(200, 116, 86, 0.12); color: var(--terracotta); }
+.dp__toggle:active { transform: scale(0.94); }
+
+/* 弹出面板 */
+.dp__pop {
+  margin-top: 10px;
+  padding: 16px;
+  background: var(--cream-50);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  animation: dp-drop 0.22s var(--transition) both;
+  transform-origin: top center;
+}
+
+@keyframes dp-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 头部：年/月切换 */
+.dp__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.dp__title {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ink);
+  font-feature-settings: "tnum";
+}
+
+.dp__nav {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--terracotta);
+  background: rgba(200, 116, 86, 0.08);
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+    transform var(--transition);
+}
+
+.dp__nav:hover { background: var(--terracotta); color: #fff; }
+.dp__nav:active { transform: scale(0.9); }
+
+/* 星期表头 */
+.dp__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+
+.dp__weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  padding: 6px 0;
+}
+
+/* 日期网格 */
+.dp__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dp__cell { aspect-ratio: 1; }
+
+.dp__day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+    transform var(--transition);
+  font-feature-settings: "tnum";
+}
+
+.dp__day:hover { background: rgba(232, 164, 140, 0.18); }
+.dp__day:active { transform: scale(0.9); }
+
+.dp__day--today {
+  color: var(--terracotta);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px var(--terracotta-soft);
+}
+
+.dp__day--selected,
+.dp__day--selected:hover {
+  background: var(--terracotta);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* 底部「回到今天」 */
+.dp__foot {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--paper-edge);
+  text-align: center;
+}
+
+.dp__today {
+  font: inherit;
+  font-size: 13px;
+  color: var(--terracotta);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+
+.dp__today:hover { text-decoration: underline; }
+
+/* ---------- 结果展示 ---------- */
+.result {
+  margin-top: 22px;
+  padding: 26px;
+  background:
+    radial-gradient(400px 200px at 100% 0%, rgba(200, 116, 86, 0.08), transparent 60%),
+    linear-gradient(135deg, #fffaf0 0%, #fdf3e0 100%);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--r-md);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.result--empty {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 17px;
+}
+
+.result__number {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(64px, 12vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--terracotta);
+  font-feature-settings: "tnum";
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  animation: pop 0.5s var(--transition) both;
+}
+
+.result__unit {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.result__caption {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 12px;
+  letter-spacing: 0.02em;
+}
+
+.result__caption strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.result__meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--paper-edge);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.result__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result__meta-value {
+  color: var(--ink);
+  font-weight: 500;
+  font-feature-settings: "tnum";
+}
+
+/* ---------- 页脚 ---------- */
+.footnote {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0%   { opacity: 0; transform: scale(0.92); }
+  60%  { opacity: 1; transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 减少动画偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

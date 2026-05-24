@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DaysCounter</title>
+
+  <!-- PWA：可安装到主屏幕 -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f4ece1" />
+  <!-- iOS 专属：全屏、状态栏、主屏幕图标 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="日子" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..100,0..1&family=Inter+Tight:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="src/ui/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="masthead">
+      <div class="masthead__brand">
+        <span class="masthead__dot"></span>
+        <span class="masthead__name">DaysCounter</span>
+      </div>
+      <p class="masthead__tagline">一个日期，到今天有多远？</p>
+    </header>
+
+    <!--
+      功能区：这里是「功能卡片」的容器。
+      以后要加新功能（倒数日、两日期相差、N天后是哪天……）
+      就在 src/features/ 里新建一个 feature，
+      在 src/core/registry.js 里注册，就会自动出现在这里。
+    -->
+    <section id="feature-stage" class="stage" aria-live="polite"></section>
+
+    <footer class="footnote">
+      <span>本地运行 · 无追踪 · 数据不离开你的设备</span>
+    </footer>
+  </main>
+
+  <!-- 模块化加载：注意 type="module" -->
+  <script type="module" src="src/main.js"></script>
+
+  <!-- 注册 Service Worker，让 App 能离线打开 -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
